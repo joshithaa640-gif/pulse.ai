@@ -1,7 +1,7 @@
 
 import React from 'react'
 
-const Sidebar = () => {
+const Sidebar = ({ setPage }) => {
   return (
     <div className="bg-white w-56 min-h-screen p-5 shadow">
 
@@ -11,24 +11,49 @@ const Sidebar = () => {
 
       <ul className="space-y-4">
 
-        <li className="bg-purple-600 text-white p-3 rounded cursor-pointer">
-          Dashboard
+        <li>
+          <button
+            onClick={() => setPage('Dashboard')}
+            className="p-3 w-full text-left hover:bg-purple-100 rounded"
+          >
+            Dashboard
+          </button>
         </li>
 
-        <li className="p-3 hover:bg-gray-100 rounded cursor-pointer">
-          Learning Paths
+        <li>
+          <button
+            onClick={() => setPage('Learning Paths')}
+            className="p-3 w-full text-left hover:bg-purple-100 rounded"
+          >
+            Learning Paths
+          </button>
         </li>
 
-        <li className="p-3 hover:bg-gray-100 rounded cursor-pointer">
-          My Quests
+        <li>
+          <button
+            onClick={() => setPage('My Quests')}
+            className="p-3 w-full text-left hover:bg-purple-100 rounded"
+          >
+            My Quests
+          </button>
         </li>
 
-        <li className="p-3 hover:bg-gray-100 rounded cursor-pointer">
-          Achievements
+        <li>
+          <button
+            onClick={() => setPage('Achievements')}
+            className="p-3 w-full text-left hover:bg-purple-100 rounded"
+          >
+            Achievements
+          </button>
         </li>
 
-        <li className="p-3 hover:bg-gray-100 rounded cursor-pointer">
-          Leaderboard
+        <li>
+          <button
+            onClick={() => setPage('Leaderboard')}
+            className="p-3 w-full text-left hover:bg-purple-100 rounded"
+          >
+            Leaderboard
+          </button>
         </li>
 
       </ul>

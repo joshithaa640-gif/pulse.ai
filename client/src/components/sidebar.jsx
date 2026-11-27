@@ -1,63 +1,31 @@
 
 import React from 'react'
+import { Link } from 'react-router-dom'
 
-const Sidebar = ({ setPage }) => {
+const Sidebar = () => {
   return (
-    <div className="bg-white w-56 min-h-screen p-5 shadow">
+    <div className="flex flex-col w-48 bg-gray-200 p-5">
+      <h2 className="font-bold text-purple-900">Menu</h2>
 
-      <h2 className="text-lg font-bold mb-5">
-        Menu
-      </h2>
+      <Link to="/" className="mt-3 font-bold text-purple-900">
+        Dashboard
+      </Link>
 
-      <ul className="space-y-4">
+      <Link to="/learning-paths" className="mt-3 font-bold text-purple-900">
+        Learning Paths
+      </Link>
 
-        <li>
-          <button
-            onClick={() => setPage('Dashboard')}
-            className="p-3 w-full text-left hover:bg-purple-100 rounded"
-          >
-            Dashboard
-          </button>
-        </li>
+      <Link to="/my-quests" className="mt-3 font-bold text-purple-900">
+        My Quests
+      </Link>
 
-        <li>
-          <button
-            onClick={() => setPage('Learning Paths')}
-            className="p-3 w-full text-left hover:bg-purple-100 rounded"
-          >
-            Learning Paths
-          </button>
-        </li>
+      <Link to="/achievements" className="mt-3 font-bold text-purple-900">
+        Achievements
+      </Link>
 
-        <li>
-          <button
-            onClick={() => setPage('My Quests')}
-            className="p-3 w-full text-left hover:bg-purple-100 rounded"
-          >
-            My Quests
-          </button>
-        </li>
-
-        <li>
-          <button
-            onClick={() => setPage('Achievements')}
-            className="p-3 w-full text-left hover:bg-purple-100 rounded"
-          >
-            Achievements
-          </button>
-        </li>
-
-        <li>
-          <button
-            onClick={() => setPage('Leaderboard')}
-            className="p-3 w-full text-left hover:bg-purple-100 rounded"
-          >
-            Leaderboard
-          </button>
-        </li>
-
-      </ul>
-
+      <Link to="/leaderboard" className="mt-3 font-bold text-purple-900">
+        Leaderboard
+      </Link>
     </div>
   )
 }

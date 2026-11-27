@@ -1,33 +1,33 @@
 
-import React, { useState } from 'react'
+import React from 'react'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
+import Footer from './components/Footer'
+
 import Dashboard from './pages/Dashboard'
 import LearningPaths from './pages/LearningPaths'
 import MyQuests from './pages/MyQuests'
 import Achievements from './pages/Achievements'
 import Leaderboard from './pages/Leaderboard'
-import Footer from './components/Footer'
+
+import { Routes, Route } from 'react-router-dom'
 
 const App = () => {
-
-  const [page, setPage] = useState('Dashboard')
-
   return (
-    <div>
+    <div className="flex min-h-screen flex-col">
       <Navbar />
 
-      <div className="flex">
-        <Sidebar setPage={setPage} />
+      <div className="flex flex-1">
+        <Sidebar />
 
-        <div className="flex-1 p-6 bg-gray-100 min-h-screen">
-
-          {page === 'Dashboard' && <Dashboard />}
-          {page === 'Learning Paths' && <LearningPaths />}
-          {page === 'My Quests' && <MyQuests />}
-          {page === 'Achievements' && <Achievements />}
-          {page === 'Leaderboard' && <Leaderboard />}
-
+        <div className="flex-1 bg-gray-100 p-6">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/learning-paths" element={<LearningPaths />} />
+            <Route path="/my-quests" element={<MyQuests />} />
+            <Route path="/achievements" element={<Achievements />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+          </Routes>
         </div>
       </div>
 

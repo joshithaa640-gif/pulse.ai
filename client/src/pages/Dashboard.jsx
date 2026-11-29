@@ -103,7 +103,7 @@ const Dashboard = () => {
       <div className="mt-6">
 
         <h2 className="text-xl font-bold mb-4">
-          Daily Quests ⚔️
+          Daily Quests 
         </h2>
 
         <div className="grid grid-cols-3 gap-5">

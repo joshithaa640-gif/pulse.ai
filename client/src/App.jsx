@@ -10,6 +10,9 @@ import MyQuests from './pages/MyQuests'
 import Achievements from './pages/Achievements'
 import Leaderboard from './pages/Leaderboard'
 
+import ErrorBoundary from './components/ErrorBoundary'
+import Crash from './pages/Crash'
+
 import { Routes, Route } from 'react-router-dom'
 
 const App = () => {
@@ -21,13 +24,16 @@ const App = () => {
         <Sidebar />
 
         <div className="flex-1 bg-gray-100 p-6">
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/learning-paths" element={<LearningPaths />} />
-            <Route path="/my-quests" element={<MyQuests />} />
-            <Route path="/achievements" element={<Achievements />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-          </Routes>
+          <ErrorBoundary>
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/learning-paths" element={<LearningPaths />} />
+              <Route path="/my-quests" element={<MyQuests />} />
+              <Route path="/achievements" element={<Achievements />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+              <Route path="/crash" element={<Crash />} />
+            </Routes>
+          </ErrorBoundary>
         </div>
       </div>
 

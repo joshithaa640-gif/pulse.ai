@@ -1,18 +1,9 @@
 
-const express = require('express')
-const helmet = require('helmet')
+import "dotenv/config";
+import app from "./app.js";
 
-const app = express()
-
-app.use(helmet())
-app.use(express.json())
-
-app.get('/', (req, res) => {
-  res.send("Welcome to Questify Backend!")
-})
-
-const PORT = 5000
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`)
-})
+    console.log(`Server running on Port ${PORT}`);
+});
